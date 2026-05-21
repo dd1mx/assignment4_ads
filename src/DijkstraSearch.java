@@ -1,11 +1,11 @@
 import java.util.*;
 
 public class DijkstraSearch<T> extends Search<T> {
-    private final Set<Vertex<T>> unsettledNodes;
-    private final Map<Vertex<T>, Double> distances;
+    private final Set<T> unsettledNodes;
+    private final Map<T, Double> distances;
     private final WeightedGraph<T> graph;
 
-    public DijkstraSearch(WeightedGraph<T> graph, Vertex<T> source) {
+    public DijkstraSearch(WeightedGraph<T> graph, T source) {
         super(source);
         unsettledNodes = new HashSet<>();
         distances = new HashMap<>();
@@ -19,35 +19,27 @@ public class DijkstraSearch<T> extends Search<T> {
         unsettledNodes.add(source);
 
         while (!unsettledNodes.isEmpty()) {
-            Vertex<T> currentNode = getVertexWithMinimumWeight(unsettledNodes);
+            T current = getVertexWithMinimumWeight(unsettledNodes);
 
-            marked.add(currentNode);
-            unsettledNodes.remove(currentNode);
+            marked.add(current);
+            unsettledNodes.remove(current);
 
-            for (Vertex<T> neighbor : graph.adjacencyList(currentNode)) {
-                double newDistance = getShortestDistance(currentNode) + getDistance(currentNode, neighbor);
+            for (Vertex<T> neighborVertex : graph.adjacencyList(current)) {
+                T neighbor = neighborVertex.getData();
+                double newDistance = getShortestDistance(current) + graph.getVertex(current).getWeight(neighborVertex);
 
                 if (getShortestDistance(neighbor) > newDistance) {
                     distances.put(neighbor, newDistance);
-                    edgeTo.put(neighbor, currentNode);
+                    edgeTo.put(neighbor, current);
                     unsettledNodes.add(neighbor);
                 }
             }
         }
     }
 
-    private double getDistance(Vertex<T> node, Vertex<T> target) {
-        for (Edge<T> edge : graph.getEdges(node)) {
-            if (edge.getDest().equals(target))
-                return edge.getWeight();
-        }
-
-        throw new RuntimeException("Not found!");
-    }
-
-    private Vertex<T> getVertexWithMinimumWeight(Set<Vertex<T>> vertices) {
-        Vertex<T> minimum = null;
-        for (Vertex<T> vertex : vertices) {
+    private T getVertexWithMinimumWeight(Set<T> vertices) {
+        T minimum = null;
+        for (T vertex : vertices) {
             if (minimum == null) {
                 minimum = vertex;
                 continue;
@@ -60,9 +52,8 @@ public class DijkstraSearch<T> extends Search<T> {
         return minimum;
     }
 
-    private double getShortestDistance(Vertex<T> destination) {
+    private double getShortestDistance(T destination) {
         Double d = distances.get(destination);
-
         return (d == null ? Double.MAX_VALUE : d);
     }
 }

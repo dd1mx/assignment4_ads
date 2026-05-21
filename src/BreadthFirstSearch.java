@@ -2,22 +2,21 @@ import java.util.LinkedList;
 import java.util.Queue;
 
 public class BreadthFirstSearch<T> extends Search<T> {
-    public BreadthFirstSearch(UnweightedGraph<T> graph, Vertex<T> source) {
+    public BreadthFirstSearch(UnweightedGraph<T> graph, T source) {
         super(source);
-
         bfs(graph, source);
     }
 
-    private void bfs(UnweightedGraph<T> graph, Vertex<T> current) {
+    private void bfs(UnweightedGraph<T> graph, T current) {
         marked.add(current);
 
-        Queue<Vertex<T>> queue = new LinkedList<>();
+        Queue<T> queue = new LinkedList<>();
         queue.add(current);
 
         while (!queue.isEmpty()) {
-            Vertex<T> v = queue.remove();
+            T v = queue.remove();
 
-            for (Vertex<T> vertex : graph.adjacencyList(v)) {
+            for (T vertex : graph.adjacencyList(v)) {
                 if (!marked.contains(vertex)) {
                     marked.add(vertex);
                     edgeTo.put(vertex, v);

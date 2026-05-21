@@ -1,6 +1,4 @@
-import java.util.HashMap;
-import java.util.Map;
-import java.util.Objects;
+import java.util.*;
 
 public class Vertex<T> {
     private T data;
@@ -8,40 +6,56 @@ public class Vertex<T> {
 
     public Vertex(T data) {
         this.data = data;
-        this.adjacentVertices = new HashMap<>();
+        this.adjacentVertices = new LinkedHashMap<>();
+    }
+
+    public void add(Vertex<T> v){
+        adjacentVertices.put(v, 1.0);
     }
 
     public T getData() {
         return data;
     }
 
-    public void setData(T data) {
-        this.data = data;
+    public void addWeighted(Vertex<T> v, double weight) {
+        adjacentVertices.put(v, weight);
     }
 
-    public Map<Vertex<T>, Double> getAdjacentVertices() {
-        return adjacentVertices;
+    public double getWeight(Vertex<T> v) {
+        return adjacentVertices.getOrDefault(v, Double.MAX_VALUE);
     }
 
-    public void addAdjacentVertex(Vertex<T> destination, double weight) {
-        adjacentVertices.put(destination, weight);
+    public int size(){
+        return adjacentVertices.size();
+    }
+
+    public boolean contains(T item){
+        return adjacentVertices.containsKey(new Vertex<>(item));
+    }
+
+    public List<T> adjacencyList(){
+        List<T> list = new LinkedList<>();
+
+        for (Vertex<T> item : adjacentVertices.keySet()){
+            list.add(item.data);
+        }
+
+        return list;
+    }
+
+    public List<Vertex<T>> adjacencyListVertices() {
+        return new LinkedList<>(adjacentVertices.keySet());
     }
 
     @Override
     public boolean equals(Object o) {
         if (this == o) return true;
-        if (o == null || getClass() != o.getClass()) return false;
-        Vertex<?> vertex = (Vertex<?>) o;
+        if (!(o instanceof Vertex<?> vertex)) return false;
         return Objects.equals(data, vertex.data);
     }
 
     @Override
     public int hashCode() {
         return Objects.hash(data);
-    }
-
-    @Override
-    public String toString() {
-        return data.toString();
     }
 }

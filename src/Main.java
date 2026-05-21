@@ -5,10 +5,8 @@ public class Main {
         fillWithWeights(weightedGraph);
 
         System.out.println("Dijkstra:");
-        Vertex<String> almaty = new Vertex<>("Almaty");
-        Vertex<String> kyzylorda = new Vertex<>("Kyzylorda");
-        Search<String> djk = new DijkstraSearch<>(weightedGraph, almaty);
-        outputPath(djk, kyzylorda);
+        Search<String> djk = new DijkstraSearch<>(weightedGraph, "Almaty");
+        outputPath(djk, "Kyzylorda");
 
         System.out.println("--------------------------------");
 
@@ -16,55 +14,40 @@ public class Main {
         fillWithoutWeights(graph);
 
         System.out.println("DFS:");
-        Search<String> dfs = new DepthFirstSearch<>(graph, almaty);
-        outputPath(dfs, kyzylorda);
+        Search<String> dfs = new DepthFirstSearch<>(graph, "Almaty");
+        outputPath(dfs, "Kyzylorda");
 
         System.out.println("--------------------------------");
 
         System.out.println("BFS:");
-        Search<String> bfs = new BreadthFirstSearch<>(graph, almaty);
-        outputPath(bfs, kyzylorda);
+        Search<String> bfs = new BreadthFirstSearch<>(graph, "Almaty");
+        outputPath(bfs, "Kyzylorda");
     }
 
     public static void fillWithoutWeights(UnweightedGraph<String> graph) {
-        Vertex<String> almaty    = new Vertex<>("Almaty");
-        Vertex<String> astana    = new Vertex<>("Astana");
-        Vertex<String> shymkent  = new Vertex<>("Shymkent");
-        Vertex<String> atyrau    = new Vertex<>("Atyrau");
-        Vertex<String> kostanay  = new Vertex<>("Kostanay");
-        Vertex<String> kyzylorda = new Vertex<>("Kyzylorda");
-
-        graph.addEdge(almaty, astana);
-        graph.addEdge(shymkent, atyrau);
-        graph.addEdge(atyrau, astana);
-        graph.addEdge(almaty, shymkent);
-        graph.addEdge(shymkent, astana);
-        graph.addEdge(astana, kostanay);
-        graph.addEdge(shymkent, kyzylorda);
+        graph.addEdge("Almaty", "Shymkent");
+        graph.addEdge("Shymkent", "Astana");
+        graph.addEdge("Astana", "Kostanay");
+        graph.addEdge("Shymkent", "Kyzylorda");
+        graph.addEdge("Almaty", "Astana");
+        graph.addEdge("Shymkent", "Atyrau");
+        graph.addEdge("Atyrau", "Astana");
     }
 
     public static void fillWithWeights(WeightedGraph<String> graph) {
-        Vertex<String> almaty    = new Vertex<>("Almaty");
-        Vertex<String> astana    = new Vertex<>("Astana");
-        Vertex<String> shymkent  = new Vertex<>("Shymkent");
-        Vertex<String> atyrau    = new Vertex<>("Atyrau");
-        Vertex<String> kostanay  = new Vertex<>("Kostanay");
-        Vertex<String> kyzylorda = new Vertex<>("Kyzylorda");
-
-        graph.addEdge(almaty, astana, 2.1);
-        graph.addEdge(shymkent, atyrau, 7.8);
-        graph.addEdge(atyrau, astana, 7.1);
-        graph.addEdge(almaty, shymkent, 7.2);
-        graph.addEdge(shymkent, astana, 3.9);
-        graph.addEdge(astana, kostanay, 3.5);
-        graph.addEdge(shymkent, kyzylorda, 5.4);
+        graph.addEdge("Almaty", "Astana", 8.1);
+        graph.addEdge("Shymkent", "Atyrau", 7.8);
+        graph.addEdge("Atyrau", "Astana", 7.1);
+        graph.addEdge("Almaty", "Shymkent", 7.2);
+        graph.addEdge("Shymkent", "Astana", 3.9);
+        graph.addEdge("Astana", "Kostanay", 3.5);
+        graph.addEdge("Shymkent", "Kyzylorda", 5.4);
     }
 
-    public static void outputPath(Search<String> search, Vertex<String> key) {
-        for (Vertex<String> v : search.pathTo(key)) {
+    public static void outputPath(Search<String> search, String key) {
+        for (String v : search.pathTo(key)) {
             System.out.print(v + " -> ");
         }
-
         System.out.println();
     }
 }

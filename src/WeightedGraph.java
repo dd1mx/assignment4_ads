@@ -2,7 +2,7 @@ import java.util.*;
 
 public class WeightedGraph<T> {
     private final boolean undirected;
-    private final Map<Vertex<T>, List<Edge<T>>> map = new HashMap<>();
+    private final Map<T, Vertex<T>> map = new HashMap<>();
 
     public WeightedGraph() {
         this(true);
@@ -12,28 +12,27 @@ public class WeightedGraph<T> {
         this.undirected = undirected;
     }
 
-    public void addVertex(Vertex<T> v) {
+    public void addVertex(T v) {
         if (hasVertex(v))
             return;
 
-        map.put(v, new LinkedList<>());
+        map.put(v, new Vertex<>(v));
     }
 
-    public void addEdge(Vertex<T> source, Vertex<T> dest, double weight) {
+    public void addEdge(T source, T dest, double weight) {
         if (!hasVertex(source))
             addVertex(source);
 
         if (!hasVertex(dest))
             addVertex(dest);
 
-        if (hasEdge(source, dest)
-                || source.equals(dest))
-            return; // reject parallels & self-loops
+        if (hasEdge(source, dest) || source.equals(dest))
+            return;
 
-        map.get(source).add(new Edge<>(source, dest, weight));
+        map.get(source).addWeighted(map.get(dest), weight);
 
         if (undirected)
-            map.get(dest).add(new Edge<>(dest, source, weight));
+            map.get(dest).addWeighted(map.get(source), weight);
     }
 
     public int getVerticesCount() {
@@ -42,7 +41,7 @@ public class WeightedGraph<T> {
 
     public int getEdgesCount() {
         int count = 0;
-        for (Vertex<T> v : map.keySet()) {
+        for (T v : map.keySet()) {
             count += map.get(v).size();
         }
 
@@ -52,30 +51,25 @@ public class WeightedGraph<T> {
         return count;
     }
 
-    public boolean hasVertex(Vertex<T> v) {
+    public boolean hasVertex(T v) {
         return map.containsKey(v);
     }
 
-    public boolean hasEdge(Vertex<T> source, Vertex<T> dest) {
+    public boolean hasEdge(T source, T dest) {
         if (!hasVertex(source)) return false;
-
-        return map.get(source).contains(new Edge<>(source, dest));
+        return map.get(source).contains(dest);
     }
 
-    public List<Vertex<T>> adjacencyList(Vertex<T> v) {
-        if (!hasVertex(v)) return null;
-
-        List<Vertex<T>> vertices = new LinkedList<>();
-        for (Edge<T> e : map.get(v)) {
-            vertices.add(e.getDest());
-        }
-
-        return vertices;
-    }
-
-    public Iterable<Edge<T>> getEdges(Vertex<T> v) {
-        if (!hasVertex(v)) return null;
-
+    public Vertex<T> getVertex(T v) {
         return map.get(v);
+    }
+
+    public List<Vertex<T>> adjacencyList(T v) {
+        if (!hasVertex(v)) return null;
+        return map.get(v).adjacencyListVertices();
+    }
+
+    public Iterable<T> vertices() {
+        return map.keySet();
     }
 }

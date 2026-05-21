@@ -1,25 +1,25 @@
 import java.util.*;
 
 public class Search<T> {
-    protected Set<Vertex<T>> marked;
-    protected Map<Vertex<T>, Vertex<T>> edgeTo;
-    protected final Vertex<T> source;
+    protected Set<T> marked;
+    protected Map<T, T> edgeTo;
+    protected final T source;
 
-    public Search(Vertex<T> source) {
+    public Search(T source) {
         this.source = source;
         marked = new HashSet<>();
         edgeTo = new HashMap<>();
     }
 
-    public boolean hasPathTo(Vertex<T> v) {
+    public boolean hasPathTo(T v) {
         return marked.contains(v);
     }
 
-    public Iterable<Vertex<T>> pathTo(Vertex<T> v) {
+    public Iterable<T> pathTo(T v) {
         if (!hasPathTo(v)) return null;
 
-        LinkedList<Vertex<T>> ls = new LinkedList<>();
-        for (Vertex<T> i = v; !i.equals(source); i = edgeTo.get(i)) {
+        LinkedList<T> ls = new LinkedList<>();
+        for (T i = v; !i.equals(source); i = edgeTo.get(i)) {
             ls.push(i);
         }
 

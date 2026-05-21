@@ -2,7 +2,7 @@ import java.util.*;
 
 public class UnweightedGraph<T> {
     private final boolean undirected;
-    private final Map<Vertex<T>, List<Vertex<T>>> map = new HashMap<>();
+    private final Map<T, Vertex<T>> map = new HashMap<>();
 
     public UnweightedGraph() {
         this(true);
@@ -12,14 +12,18 @@ public class UnweightedGraph<T> {
         this.undirected = undirected;
     }
 
-    public void addVertex(Vertex<T> v) {
+    public void addVertex(T v) {
         if (hasVertex(v))
             return;
 
-        map.put(v, new LinkedList<>());
+        map.put(v, new Vertex<>(v));
     }
 
-    public void addEdge(Vertex<T> source, Vertex<T> dest) {
+    public Vertex<T> getVertex(T v) {
+        return map.get(v);
+    }
+
+    public void addEdge(T source, T dest) {
         if (!hasVertex(source))
             addVertex(source);
 
@@ -30,10 +34,10 @@ public class UnweightedGraph<T> {
                 || source.equals(dest))
             return;
 
-        map.get(source).add(dest);
+        map.get(source).add(map.get(dest));
 
         if (undirected)
-            map.get(dest).add(source);
+            map.get(dest).add(map.get(source));
     }
 
     public int getVerticesCount() {
@@ -42,7 +46,7 @@ public class UnweightedGraph<T> {
 
     public int getEdgesCount() {
         int count = 0;
-        for (Vertex<T> v : map.keySet()) {
+        for (T v : map.keySet()) {
             count += map.get(v).size();
         }
 
@@ -52,18 +56,18 @@ public class UnweightedGraph<T> {
         return count;
     }
 
-    public boolean hasVertex(Vertex<T> v) {
+    public boolean hasVertex(T v) {
         return map.containsKey(v);
     }
 
-    public boolean hasEdge(Vertex<T> source, Vertex<T> dest) {
+    public boolean hasEdge(T source, T dest) {
         if (!hasVertex(source)) return false;
         return map.get(source).contains(dest);
     }
 
-    public List<Vertex<T>> adjacencyList(Vertex<T> v) {
+    public List<T> adjacencyList(T v) {
         if (!hasVertex(v)) return null;
 
-        return map.get(v);
+        return map.get(v).adjacencyList();
     }
 }
