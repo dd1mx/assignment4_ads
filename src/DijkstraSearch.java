@@ -1,5 +1,5 @@
 import java.util.*;
-
+//verrtex based now
 public class DijkstraSearch<T> extends Search<T> {
     private final Set<T> unsettledNodes;
     private final Map<T, Double> distances;

@@ -1,5 +1,5 @@
 public class Main {
-
+    //verrtex based now
     public static void main(String[] args) {
         WeightedGraph<String> weightedGraph = new WeightedGraph<>(true);
         fillWithWeights(weightedGraph);

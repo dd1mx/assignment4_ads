@@ -1,5 +1,5 @@
 import java.util.*;
-
+//verrtex based now
 public class Search<T> {
     protected Set<T> marked;
     protected Map<T, T> edgeTo;

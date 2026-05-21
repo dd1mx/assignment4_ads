@@ -1,6 +1,6 @@
 import java.util.LinkedList;
 import java.util.Queue;
-
+//verrtex based now
 public class BreadthFirstSearch<T> extends Search<T> {
     public BreadthFirstSearch(UnweightedGraph<T> graph, T source) {
         super(source);

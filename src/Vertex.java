@@ -1,5 +1,5 @@
 import java.util.*;
-
+//verrtex based now
 public class Vertex<T> {
     private T data;
     private Map<Vertex<T>, Double> adjacentVertices;

@@ -1,5 +1,5 @@
 import java.util.*;
-
+//verrtex based now
 public class UnweightedGraph<T> {
     private final boolean undirected;
     private final Map<T, Vertex<T>> map = new HashMap<>();
